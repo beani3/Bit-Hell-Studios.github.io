@@ -1,4 +1,3 @@
-
 /* ------------------------------
    Global styles
 ------------------------------ */
@@ -14,6 +13,8 @@
     --muted: #999999;
     --accent: #d92b35;
     --border: #252525;
+
+    --nav-height: 71px;
 }
 
 * {
@@ -25,7 +26,7 @@ html {
     padding: 0;
     background-color: var(--background);
     scroll-behavior: smooth;
-    scroll-padding-top: 80px;
+    scroll-padding-top: var(--nav-height);
 }
 
 body {
@@ -69,6 +70,7 @@ a:hover {
     gap: 12px;
 
     width: 100%;
+    height: var(--nav-height);
     padding: 14px 24px;
 
     background-color: rgba(8, 8, 8, 0.92);
@@ -125,8 +127,9 @@ a:hover {
     align-items: center;
     justify-content: center;
 
-    min-height: 80vh;
-    min-height: 80svh;
+    /* Fill the whole screen below the navbar */
+    min-height: calc(100vh - var(--nav-height));
+    min-height: calc(100svh - var(--nav-height));
 
     padding: 48px 24px 100px;
 
@@ -157,6 +160,10 @@ a:hover {
     max-width: 900px;
     height: auto;
 
+    /* Stops the logo pushing the scroll link off short screens */
+    max-height: calc(100vh - var(--nav-height) - 160px);
+    max-height: calc(100svh - var(--nav-height) - 160px);
+
     object-fit: contain;
     object-position: center;
 
@@ -170,7 +177,7 @@ a:hover {
 
 .title {
     text-align: center;
-    padding: 24px 16px;
+    padding: 96px 16px;
 }
 
 .eyebrow {
@@ -336,6 +343,10 @@ a:hover {
 ------------------------------ */
 
 @media (max-width: 600px) {
+    :root {
+        --nav-height: 60px;
+    }
+
     .navbar {
         gap: 4px;
         padding: 10px 8px;
@@ -347,12 +358,15 @@ a:hover {
     }
 
     .hero {
-        min-height: 70svh;
         padding: 32px 16px 80px;
     }
 
     .logo {
         max-width: 100%;
+    }
+
+    .title {
+        padding: 64px 16px;
     }
 
     .title h1 {
